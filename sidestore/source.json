@@ -14,7 +14,17 @@
       "iconURL": "https://raw.githubusercontent.com/jinnbuttcheeks/memos-app/main/ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png",
       "tintColor": "#1f6b45",
       "category": "utilities",
-      "versions": [],
+      "versions": [
+        {
+          "version": "1.9.0",
+          "buildVersion": "7",
+          "date": "2026-12-05",
+          "localizedDescription": "Memos 1.9.0",
+          "downloadURL": "https://github.com/jinnbuttcheeks/memos-app/releases/download/v1.9.0/Memos-1.9.0-unsigned.ipa",
+          "size": 1087964,
+          "minOSVersion": "15.0"
+        }
+      ],
       "appPermissions": {
         "entitlements": [],
         "privacy": {
