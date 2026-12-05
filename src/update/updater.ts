@@ -101,7 +101,7 @@ export async function checkForUpdate(auto: boolean): Promise<void> {
     }
     set({ kind: "available", update })
   } catch (error) {
-    if (auto) set(before.kind === "checking" ? { kind: "idle" } : before)
+    if (auto) set(before)
     else set({ kind: "error", message: message(error), update: null })
   }
 }
