@@ -16,6 +16,15 @@
       "category": "utilities",
       "versions": [
         {
+          "version": "1.9.1",
+          "buildVersion": "8",
+          "date": "2026-12-05",
+          "localizedDescription": "Long-pressing a memo no longer selects text across the screen on iOS. The hold menu now has Copy text.",
+          "downloadURL": "https://github.com/jinnbuttcheeks/memos-app/releases/download/v1.9.1/Memos-1.9.1-unsigned.ipa",
+          "size": 1088235,
+          "minOSVersion": "15.0"
+        },
+        {
           "version": "1.9.0",
           "buildVersion": "7",
           "date": "2026-12-05",
