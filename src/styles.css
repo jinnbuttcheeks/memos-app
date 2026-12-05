@@ -245,15 +245,21 @@ img { max-width: 100%; }
   from { opacity: 1; transform: translate(-50%, -50%) scale(1); }
   to { opacity: 0; transform: translate(-50%, -50%) scale(1.04); }
 }
-.memo.holdable {
+/* Long-press on a card opens reactions. No text selection anywhere inside it: a selectable
+   island inside an unselectable card makes iOS WebKit select the whole screen. Copy lives in the hold menu. */
+.memo.holdable,
+.memo.holdable * {
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;
 }
-.memo.holdable .md,
-.memo.holdable .md * {
+.memo.holdable img { -webkit-user-drag: none; }
+.memo.holdable input,
+.memo.holdable textarea,
+.memo.holdable [contenteditable="true"] {
   user-select: text;
   -webkit-user-select: text;
+  -webkit-touch-callout: default;
 }
 .sheet textarea {
   user-select: text;

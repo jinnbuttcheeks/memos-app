@@ -30,7 +30,7 @@ export function useCardHold({
   const ref = useRef<HTMLElement>(null)
   const [open, setOpen] = useState(false)
   const press = useLongPress(() => {
-    if (!canReactTo(memo, me) && !canCommentOn(memo, me)) return
+    if (!canReactTo(memo, me) && !canCommentOn(memo, me) && !memo.content.trim()) return
     pulse("tap")
     setOpen(true)
   }, enabled)
@@ -78,6 +78,7 @@ function HoldMenu({
   const [box, setBox] = useState({ top: 0, left: 0, origin: "top left", ready: false })
   const canReact = canReactTo(memo, me)
   const canComment = canCommentOn(memo, me)
+  const [copied, setCopied] = useState(false)
 
   const place = () => {
     const menu = menuRef.current
@@ -163,7 +164,7 @@ function HoldMenu({
         ref={menuRef}
         className="hold-menu"
         role="dialog"
-        aria-label="Reactions and comment"
+        aria-label="React, comment or copy"
         style={{ top: box.top, left: box.left, transformOrigin: box.origin, visibility: box.ready ? "visible" : "hidden" }}
       >
         {canReact ? (
@@ -181,8 +182,56 @@ function HoldMenu({
             Comment
           </button>
         ) : null}
+        {memo.content.trim() ? (
+          <button
+            type="button"
+            className="hold-comment"
+            onClick={() => {
+              void copyText(memo.content).then((ok) => {
+                if (!ok) return
+                pulse("tap")
+                setCopied(true)
+                window.setTimeout(dismiss, 450)
+              })
+            }}
+          >
+            {copied ? "Copied" : "Copy text"}
+          </button>
+        ) : null}
       </div>
     </>,
     document.body,
   )
+}
+
+/** Clipboard API where the web view allows it, else the hidden-textarea fallback. */
+async function copyText(text: string): Promise<boolean> {
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text)
+      return true
+    }
+  } catch {
+    // Fall through to the textarea copy.
+  }
+  const area = document.createElement("textarea")
+  area.value = text
+  area.setAttribute("readonly", "")
+  area.style.position = "fixed"
+  area.style.top = "-1000px"
+  area.style.opacity = "0"
+  area.style.userSelect = "text"
+  area.style.setProperty("-webkit-user-select", "text")
+  document.body.appendChild(area)
+  area.select()
+  area.setSelectionRange(0, text.length)
+  let ok = false
+  try {
+    ok = document.execCommand("copy")
+  } catch {
+    ok = false
+  }
+  area.remove()
+  window.getSelection()?.removeAllRanges()
+  return ok
 }

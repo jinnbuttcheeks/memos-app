@@ -57,7 +57,11 @@ export function useLongPress(onFire: () => void, enabled: boolean) {
     let fired = false
     let lifted = false
     let unlock: (() => void) | null = null
+    // While the finger is down, stop the web view's own long-press text selection (iOS selects the screen otherwise).
+    const noSelect = (ev: Event) => ev.preventDefault()
+    document.addEventListener("selectstart", noSelect, true)
     const finish = () => {
+      document.removeEventListener("selectstart", noSelect, true)
       window.clearTimeout(timer)
       window.removeEventListener("pointermove", move)
       window.removeEventListener("pointerup", up)
