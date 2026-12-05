@@ -19,7 +19,7 @@ export const memosTheme = defineTheme({
     heading: {
       family: "system-ui",
       fallbacks: '-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-      weight: "medium",
+      weight: "semibold",
     },
   },
   motion: { fast: 160, medium: 280, ratio: 0.8, character: "crisp" },
@@ -39,8 +39,8 @@ export const memosTheme = defineTheme({
     "--color-icon-primary": ["#1c1b19", "#f3f1ec"],
     "--color-icon-secondary": ["#5c5852", "#c8c2b8"],
     "--color-icon-disabled": ["#6f6a64", "#a39e94"],
-    "--color-border": ["rgba(28, 27, 25, 0.08)", "rgba(243, 241, 236, 0.1)"],
-    "--color-border-emphasized": ["rgba(28, 27, 25, 0.16)", "rgba(243, 241, 236, 0.18)"],
+    "--color-border": ["rgba(28, 27, 25, 0.12)", "rgba(243, 241, 236, 0.14)"],
+    "--color-border-emphasized": ["rgba(28, 27, 25, 0.24)", "rgba(243, 241, 236, 0.26)"],
     "--color-overlay": ["rgba(28, 27, 25, 0.46)", "rgba(0, 0, 0, 0.62)"],
     "--color-overlay-hover": ["rgba(28, 27, 25, 0.05)", "rgba(243, 241, 236, 0.06)"],
     "--color-overlay-pressed": ["rgba(28, 27, 25, 0.1)", "rgba(243, 241, 236, 0.1)"],
@@ -55,7 +55,7 @@ export const memosTheme = defineTheme({
   },
   components: {
     button: {
-      base: { borderRadius: "12px" },
+      base: { borderRadius: "12px", fontWeight: "600" },
       "variant:ghost": { color: "var(--color-accent)" },
       "variant:destructive": {
         backgroundColor: "transparent",
