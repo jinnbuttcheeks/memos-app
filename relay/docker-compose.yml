@@ -1,0 +1,28 @@
+# Example for Portainer or `docker compose`. Copy .env.example to .env and fill it in.
+# Put the Firebase service-account JSON next to this file at secrets/firebase-service-account.json.
+# That file is a server secret. Do not commit it.
+services:
+  memos-push:
+    build: .
+    image: memos-push-relay
+    restart: unless-stopped
+    ports:
+      - "8787:8787"
+    environment:
+      PORT: "8787"
+      DATA_DIR: /data
+      MEMOS_BASE_URL: ${MEMOS_BASE_URL:-https://memos.example.com}
+      MEMOS_POLL_TOKEN: ${MEMOS_POLL_TOKEN:-}
+      POLL_INTERVAL_SECONDS: ${POLL_INTERVAL_SECONDS:-20}
+      REGISTRATION_TTL_HOURS: ${REGISTRATION_TTL_HOURS:-24}
+      ELIGIBILITY_TTL_SECONDS: ${ELIGIBILITY_TTL_SECONDS:-600}
+      FCM_PROJECT_ID: ${FCM_PROJECT_ID:-your-firebase-project}
+      FCM_SERVICE_ACCOUNT_FILE: /run/secrets/firebase-service-account.json
+      WEBHOOK_SECRET: ${WEBHOOK_SECRET:-}
+      BASE_PATH: ${BASE_PATH:-}
+    volumes:
+      - memos-push-data:/data
+      - ./secrets/firebase-service-account.json:/run/secrets/firebase-service-account.json:ro
+
+volumes:
+  memos-push-data:

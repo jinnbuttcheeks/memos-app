@@ -1,0 +1,29 @@
+{
+  "name": "Memos",
+  "identifier": "com.jinjjk.memos.source",
+  "subtitle": "Memos client for a self-hosted Memos server",
+  "website": "https://github.com/jinnbuttcheeks/memos-app",
+  "iconURL": "https://raw.githubusercontent.com/jinnbuttcheeks/memos-app/main/ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png",
+  "apps": [
+    {
+      "name": "Memos",
+      "bundleIdentifier": "com.jinjjk.memos",
+      "developerName": "jinnbuttcheeks",
+      "subtitle": "Shared feed, calendar and your own memos",
+      "localizedDescription": "A client for a self-hosted Memos server (26.11 API). Sign in with your own server and account; nothing is built in.",
+      "iconURL": "https://raw.githubusercontent.com/jinnbuttcheeks/memos-app/main/ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png",
+      "tintColor": "#1f6b45",
+      "category": "utilities",
+      "versions": [],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSPhotoLibraryUsageDescription": "Memos uses your photo library when you attach a picture to a memo.",
+          "NSPhotoLibraryAddUsageDescription": "Memos can save a photo you attach to a memo.",
+          "NSCameraUsageDescription": "Memos uses the camera when you take a photo to attach to a memo."
+        }
+      }
+    }
+  ],
+  "news": []
+}

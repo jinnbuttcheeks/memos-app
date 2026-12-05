@@ -1,0 +1,9 @@
+data/
+secrets/
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite-*
+*service-account*.json
+*firebase-adminsdk*.json

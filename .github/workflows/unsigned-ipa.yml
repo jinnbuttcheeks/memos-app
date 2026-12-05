@@ -1,0 +1,33 @@
+name: Unsigned IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  ipa:
+    name: Build unsigned IPA
+    runs-on: macos-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Use Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build the unsigned IPA
+        run: bash scripts/build-unsigned-ipa.sh
+
+      - name: Upload Memos-unsigned.ipa
+        uses: actions/upload-artifact@v4
+        with:
+          name: Memos-unsigned-ipa
+          path: Memos-unsigned.ipa
+          if-no-files-found: error

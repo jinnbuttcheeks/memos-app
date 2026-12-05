@@ -1,0 +1,36 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema-jsonc.json",
+  // Agent skills (committed unslop helpers and the local kit) are not application source.
+  "ignore": [".cursor/**"],
+  "ignoreIssues": {
+    // `astryx theme build` rewrites this module from memos-source.ts, including `export { themeIcons }`.
+    // The theme object consumes that registry; the named export is generator output, not a hand-written API.
+    "src/theme/memos.js": ["exports", "types"],
+    // Companion declarations written beside the generated theme. Nothing imports the .d.ts path;
+    // the app imports memos.js, and the next theme build overwrites these files.
+    "src/theme/memos.d.ts": ["files", "exports", "types"],
+    "src/theme/memos.variants.d.ts": ["files", "exports", "types"],
+    "src/theme/memos.built.css.d.ts": ["files", "exports", "types"]
+  },
+  "workspaces": {
+    ".": {
+      "entry": [
+        // Vite entry is picked up by the Vite plugin. These are the other real starting points.
+        // Theme input for `npm run build` (`astryx theme build ./src/theme/memos-source.ts`).
+        "src/theme/memos-source.ts",
+        // Lab CLIs documented in the README. seed.mjs and verify.mjs import plan.mjs.
+        // tls-proxy.mjs is the local HTTPS listener on :8443 that `npm run dev` proxies.
+        "scripts/*.mjs"
+      ],
+      // `.cursor` is listed so the ignore above matches those skill scripts.
+      // Capacitor-copied web assets and the native projects stay out of this set:
+      // they are build outputs and Gradle/Xcode sources, not unused app modules.
+      "project": ["src/**/*.{ts,tsx}", "scripts/**/*.mjs", ".cursor/**/*.{js,mjs,ts}"]
+    },
+    // Separate Node service. `npm start` in relay/ already enters src/server.js; tests are `node --test`.
+    "relay": {
+      "entry": ["test/**/*.test.js"],
+      "project": ["src/**/*.js", "test/**/*.js"]
+    }
+  }
+}
