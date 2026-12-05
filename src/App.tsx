@@ -22,6 +22,8 @@ import { resetStageScroll, trackStageScroll } from "./ui/tabScroll.ts"
 import { TabBar, TAB_IDS, activeTabScroll, type TabBarHandle, type TabId } from "./ui/TabBar.tsx"
 import { Calendar } from "./views/Calendar.tsx"
 import { Settings } from "./views/Settings.tsx"
+import { UpdatePrompt } from "./update/UpdatePrompt.tsx"
+import { startUpdateChecks } from "./update/updater.ts"
 import { SignIn } from "./views/SignIn.tsx"
 import type { Memo } from "./api/types.ts"
 
@@ -72,6 +74,10 @@ function Shell() {
   const tabBarRef = useRef<TabBarHandle>(null)
   const tabRef = useRef(tab)
   tabRef.current = tab
+
+  useEffect(() => {
+    startUpdateChecks()
+  }, [])
 
   useEffect(() => {
     const root = appRef.current
@@ -359,6 +365,7 @@ function Shell() {
         />
       ) : null}
       <div className="toasts">
+        <UpdatePrompt />
         {store.toasts.map((item) => (
           <Banner
             key={item.id}

@@ -1021,3 +1021,6 @@ html[data-theme="dark"][data-accent="slate"][data-astryx-theme] {
   --color-text-accent: #c5d0da;
   --color-icon-accent: #c5d0da;
 }
+
+.update-actions { display: inline-flex; gap: var(--spacing-2); align-items: center; }
+.update-row { display: flex; flex-direction: column; gap: var(--spacing-2); }

@@ -21,6 +21,7 @@ import {
 } from "../lib/prefs.ts"
 import { DEFAULT_RELAY_URL, RELAY_PLACEHOLDER, disableNotifications, enableNotifications, readNotifyPrefs, saveRelayUrl, syncRegistration } from "../notify/sync.ts"
 import { useMemos } from "../state/store.tsx"
+import { UpdateSection } from "../update/UpdatePrompt.tsx"
 const EmojiPicker = lazy(() => import("../ui/EmojiPicker.tsx").then((mod) => ({ default: mod.EmojiPicker })))
 
 function SettingsView({ onAdd }: { onAdd: () => void }) {
@@ -314,9 +315,10 @@ function SettingsView({ onAdd }: { onAdd: () => void }) {
           <Button label="Clear saved memos" variant="ghost" width="100%" onClick={() => void store.clearCache()} />
           <p className="hint">Sign-in stays in the Android keystore or the iOS keychain. Saved memos stay on the device until you clear them or sign out.</p>
         </section>
+        <UpdateSection />
         <section className="group about">
           <h2>About</h2>
-          <p>Memos 1.8.2 for Android and iOS. Talks to a Memos 26 server over HTTPS.</p>
+          <p>Memos {__APP_VERSION__} for Android and iOS. Talks to a Memos 26 server over HTTPS.</p>
           {version ? <p>Connected server reports {version}.</p> : null}
         </section>
       </div>
