@@ -16,6 +16,15 @@
       "category": "utilities",
       "versions": [
         {
+          "version": "1.10.0",
+          "buildVersion": "10",
+          "date": "2026-12-08",
+          "localizedDescription": "Update prompt on iPhone: Memos tells you when a new version is out, and Open SideStore takes you to the update.",
+          "downloadURL": "https://github.com/jinnbuttcheeks/memos-app/releases/download/v1.10.0/Memos-1.10.0-unsigned.ipa",
+          "size": 1097588,
+          "minOSVersion": "15.0"
+        },
+        {
           "version": "1.9.2",
           "buildVersion": "9",
           "date": "2026-12-05",
