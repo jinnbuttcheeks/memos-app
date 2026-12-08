@@ -1,4 +1,5 @@
 import { Banner } from "@astryxdesign/core/Banner"
+import { Capacitor } from "@capacitor/core"
 import { Button } from "@astryxdesign/core/Button"
 import { ProgressBar } from "@astryxdesign/core/ProgressBar"
 import { formatSize } from "./release.ts"
@@ -8,12 +9,16 @@ import {
   currentVersion,
   hideUpdatePrompt,
   installUpdate,
+  openReleasePage,
+  openSideStore,
   skipUpdate,
   updatesSupported,
   useUpdatePromptVisible,
   useUpdateState,
   type UpdateState,
 } from "./updater.ts"
+
+const isIosPlatform = () => Capacitor.getPlatform() === "ios"
 
 function Actions({ state, compact }: { state: UpdateState; compact: boolean }) {
   const size = compact ? "sm" : "md"
@@ -23,6 +28,17 @@ function Actions({ state, compact }: { state: UpdateState; compact: boolean }) {
         <span className="update-actions">
           <Button label="Update" variant="primary" size={size} onClick={() => void installUpdate()} />
           {compact ? <Button label="Later" variant="ghost" size={size} onClick={skipUpdate} /> : null}
+        </span>
+      )
+    case "sidestore":
+      return (
+        <span className="update-actions">
+          <Button label="Open SideStore" variant="primary" size={size} onClick={() => void openSideStore()} />
+          {compact ? (
+            <Button label="Later" variant="ghost" size={size} onClick={skipUpdate} />
+          ) : (
+            <Button label="Release page" variant="ghost" size={size} onClick={() => void openReleasePage()} />
+          )}
         </span>
       )
     case "permission":
@@ -44,6 +60,8 @@ function describe(state: UpdateState): { title: string; detail: string } {
       const size = formatSize(state.update.apkSize)
       return { title: `Memos ${state.update.version} is available`, detail: size ? `${size} download from GitHub.` : "Download from GitHub." }
     }
+    case "sidestore":
+      return { title: `Memos ${state.update.version} is available`, detail: "Update it in SideStore. Your sign-in and settings stay." }
     case "downloading":
       return { title: `Downloading Memos ${state.update.version}`, detail: `${state.percent}%` }
     case "permission":
@@ -80,12 +98,12 @@ export function UpdatePrompt() {
       endContent={<Actions state={state} compact />}
       collapsible={false}
       isDismissable={state.kind !== "downloading"}
-      onDismiss={state.kind === "available" ? skipUpdate : hideUpdatePrompt}
+      onDismiss={state.kind === "available" || state.kind === "sidestore" ? skipUpdate : hideUpdatePrompt}
     />
   )
 }
 
-/** Settings section: current version and a manual check. Android only. */
+/** Settings section: current version and a manual check. On iPhone the update itself happens in SideStore. */
 export function UpdateSection() {
   const state = useUpdateState()
   if (!updatesSupported()) return null
@@ -95,8 +113,11 @@ export function UpdateSection() {
     <section className="group">
       <h2>Updates</h2>
       <p>
-        Version {currentVersion()}. Updates come from this app's GitHub releases and install over the current app. Your sign-in and
-        settings stay.
+        Version {currentVersion()}.{" "}
+        {state.kind === "sidestore" || isIosPlatform()
+          ? "Updates come from this app's GitHub releases and install through SideStore."
+          : "Updates come from this app's GitHub releases and install over the current app."}{" "}
+        Your sign-in and settings stay.
       </p>
       {state.kind === "downloading" ? <ProgressBar value={state.percent} max={100} label="Update download" hasValueLabel /> : null}
       {title && state.kind !== "downloading" ? (
@@ -107,7 +128,7 @@ export function UpdateSection() {
       ) : null}
       <div className="update-row">
         <Actions state={state} compact={false} />
-        {state.kind === "available" || state.kind === "permission" ? null : (
+        {state.kind === "available" || state.kind === "sidestore" || state.kind === "permission" ? null : (
           <Button label="Check for updates" variant="ghost" width="100%" isDisabled={busy} onClick={() => void checkForUpdate(false)} />
         )}
       </div>

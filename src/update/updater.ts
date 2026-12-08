@@ -1,14 +1,26 @@
+import { AppLauncher } from "@capacitor/app-launcher"
 import { Capacitor } from "@capacitor/core"
 import { App as CapApp } from "@capacitor/app"
 import { useSyncExternalStore } from "react"
 import { AppUpdate } from "./plugin.ts"
-import { LATEST_RELEASE_API, checksumFor, dueForCheck, pickUpdate, type AvailableUpdate, type GithubRelease } from "./release.ts"
+import {
+  LATEST_RELEASE_API,
+  checksumFor,
+  dueForCheck,
+  pickIosUpdate,
+  pickUpdate,
+  sideStoreSourceLink,
+  type AvailableUpdate,
+  type GithubRelease,
+  type IosUpdate,
+} from "./release.ts"
 
 export type UpdateState =
   | { kind: "idle" }
   | { kind: "checking" }
   | { kind: "current"; checkedAt: number }
   | { kind: "available"; update: AvailableUpdate }
+  | { kind: "sidestore"; update: IosUpdate }
   | { kind: "downloading"; update: AvailableUpdate; percent: number }
   | { kind: "permission"; update: AvailableUpdate }
   | { kind: "installing"; update: AvailableUpdate }
@@ -17,7 +29,9 @@ export type UpdateState =
 const LAST_CHECK_KEY = "memos.update.lastCheck"
 const SKIP_KEY = "memos.update.skip"
 
-export const updatesSupported = () => Capacitor.getPlatform() === "android"
+/** Android downloads and installs the APK itself. iPhone can't install sideloaded apps, so it points to SideStore. */
+const isIos = () => Capacitor.getPlatform() === "ios"
+export const updatesSupported = () => Capacitor.getPlatform() === "android" || isIos()
 export const currentVersion = () => __APP_VERSION__
 
 let state: UpdateState = { kind: "idle" }
@@ -85,7 +99,7 @@ export async function checkForUpdate(auto: boolean): Promise<void> {
     } catch {
       // Storage full or blocked; the next check simply runs sooner.
     }
-    const update = pickUpdate(release, currentVersion())
+    const update = isIos() ? pickIosUpdate(release, currentVersion()) : pickUpdate(release, currentVersion())
     if (!update) {
       set({ kind: "current", checkedAt: now })
       return
@@ -99,7 +113,7 @@ export async function checkForUpdate(auto: boolean): Promise<void> {
     if (auto && skipped === update.version) {
       hidden = true
     }
-    set({ kind: "available", update })
+    set("apkUrl" in update ? { kind: "available", update } : { kind: "sidestore", update })
   } catch (error) {
     if (auto) set(before)
     else set({ kind: "error", message: message(error), update: null })
@@ -157,9 +171,29 @@ export function hideUpdatePrompt() {
   for (const listener of listeners) listener()
 }
 
+async function openUrl(url: string): Promise<boolean> {
+  try {
+    return (await AppLauncher.openUrl({ url })).completed
+  } catch {
+    return false
+  }
+}
+
+/** Opens Memos' source in SideStore, which offers the update. Without SideStore, opens the GitHub release. */
+export async function openSideStore(): Promise<void> {
+  const current = state
+  if (current.kind !== "sidestore") return
+  if (!(await openUrl(sideStoreSourceLink()))) await openUrl(current.update.pageUrl)
+}
+
+export async function openReleasePage(): Promise<void> {
+  const current = state
+  if (current.kind === "sidestore") await openUrl(current.update.pageUrl)
+}
+
 export function skipUpdate() {
   const current = state
-  if (current.kind === "available") {
+  if (current.kind === "available" || current.kind === "sidestore") {
     try {
       localStorage.setItem(SKIP_KEY, current.update.version)
     } catch {
@@ -177,7 +211,7 @@ export function startUpdateChecks() {
   started = true
   void checkForUpdate(true)
   void CapApp.addListener("resume", () => {
-    if (state.kind === "permission") void retryAfterPermission()
+    if (state.kind === "permission" && !isIos()) void retryAfterPermission()
     else if (state.kind === "installing") set({ kind: "available", update: state.update })
     else void checkForUpdate(true)
   })

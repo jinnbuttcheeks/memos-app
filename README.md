@@ -95,7 +95,7 @@ Application id: `com.jinjjk.memos`. Cleartext HTTP is disabled. Debug builds als
 
 ## iOS
 
-The iOS project is `ios/`. Bundle id `com.jinjjk.memos`, display name Memos, version 1.9.2 (9). Tokens use the Keychain (`kSecClassGenericPassword`, service `com.jinjjk.memos.secure`, this device only) through the same `SecureStore` plugin as Android (`get` / `set` / `remove`). Nothing is written to localStorage. App Transport Security stays on (`NSAllowsArbitraryLoads` is false). There are no exception domains, so every server must use HTTPS with TLS 1.2 or newer and forward secrecy. Photo library, photo library add, and camera usage strings cover attachments. Haptics ships with `@capacitor/haptics`.
+The iOS project is `ios/`. Bundle id `com.jinjjk.memos`, display name Memos, version 1.10.0 (10). Tokens use the Keychain (`kSecClassGenericPassword`, service `com.jinjjk.memos.secure`, this device only) through the same `SecureStore` plugin as Android (`get` / `set` / `remove`). Nothing is written to localStorage. App Transport Security stays on (`NSAllowsArbitraryLoads` is false). There are no exception domains, so every server must use HTTPS with TLS 1.2 or newer and forward secrecy. Photo library, photo library add, and camera usage strings cover attachments. Haptics ships with `@capacitor/haptics`.
 
 The iOS app is meant to be installed with Sideloadly and a free Apple ID. The project does not enable the push entitlement, App Groups, iCloud, or associated domains. Keychain storage does not need one of those capabilities. Background fetch (`UIBackgroundModes` = `fetch`) is not a push entitlement. The unsigned IPA script still fails if an entitlements file is present.
 
@@ -129,7 +129,7 @@ It needs these repository secrets: `ANDROID_KEYSTORE_B64` (the release keystore,
 
 Android: Settings → Updates checks the latest release here (also on launch, at most every 6 hours). It downloads the APK, checks it against `SHA256SUMS.txt`, and opens the Android installer. The first time, Android asks to allow installs from Memos. Android only installs an update signed with the same key as the installed app, so keep using the same keystore.
 
-iOS: add `https://raw.githubusercontent.com/jinnbuttcheeks/memos-app/main/sidestore/source.json` as a source in SideStore or AltStore. The IPA is unsigned; SideStore signs it with your Apple ID.
+iOS: add `https://raw.githubusercontent.com/jinnbuttcheeks/memos-app/main/sidestore/source.json` as a source in SideStore or AltStore. The IPA is unsigned; SideStore signs it with your Apple ID. Memos also checks the latest release on launch (and from Settings → Updates) and shows a prompt. **Open SideStore** opens `sidestore://source?url=<this source, URL-encoded>` through `@capacitor/app-launcher`, where SideStore offers the update; if SideStore isn't installed it opens the GitHub release page.
 
 ## Local checks
 

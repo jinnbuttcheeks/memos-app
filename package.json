@@ -1,7 +1,7 @@
 {
   "name": "memos",
   "private": true,
-  "version": "1.9.2",
+  "version": "1.10.0",
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 43127 --strictPort",
@@ -17,6 +17,7 @@
     "@astryxdesign/theme-neutral": "^0.7.12",
     "@capacitor/android": "^8.6.0",
     "@capacitor/app": "^8.1.2",
+    "@capacitor/app-launcher": "^8.0.1",
     "@capacitor/core": "^8.6.0",
     "@capacitor/haptics": "^8.0.2",
     "@capacitor/ios": "^8.6.0",
